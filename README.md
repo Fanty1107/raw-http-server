@@ -10,6 +10,8 @@
 
 - The sockets connections is using IPV4 and TCP
 
+- Default HOST:PORT is localhost:6767 you can change in include/fynet.h
+
 ### Compile
 ```bash
     make release

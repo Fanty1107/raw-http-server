@@ -1,4 +1,5 @@
 #include "fynet.h"
+#include <errno.h>
 
 ServerInfo fill_server_info(int socket_con, struct addrinfo *addr_info){
     return (ServerInfo){.sock_con = socket_con, .add_info = addr_info, .total_recv=0};

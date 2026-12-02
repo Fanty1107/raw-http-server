@@ -9,11 +9,9 @@
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
-#include <errno.h>
 #include <unistd.h>
 
-#define BUF_SIZE 1000
-
+//Change here the host and port
 #define HOST "localhost"
 #define PORT "6767"
 
