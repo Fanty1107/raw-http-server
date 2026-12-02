@@ -8,6 +8,8 @@
 
 - Only work on linux because fuck microslop lol
 
+- The sockets connections is using IPV4 and TCP
+
 ### Compile
 ```bash
     make release
