@@ -19,15 +19,10 @@ BIN_DIR   = .
 SRCS = $(wildcard $(SRC_DIR)/*.c)
 OBJS = $(patsubst $(SRC_DIR)/%.c, $(BUILD_DIR)/%.o, $(SRCS))
 
-# External Libraries & Include paths (uncomment and adjust as needed)
-# Example for Raylib: LIBS = -lraylib -lGL -lm -lpthread -ldl -lrt -lX11
-# Example using pkg-config: LIBS = $(shell pkg-config --libs sdl3)
+# External Libraries & Include paths 
 LIBS     = 
 INCLUDES = -Iinclude
 
-# -----------------------------------------------------------------------------
-# Targets
-# -----------------------------------------------------------------------------
 
 # Default target: Debug build
 all: CFLAGS += $(DEBUG_FLAGS)
