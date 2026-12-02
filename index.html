@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My server in C</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 600px;
+      margin: 60px auto;
+      padding: 0 20px;
+      line-height: 1.5;
+      color: #222;
+    }
+    button {
+      padding: 8px 14px;
+      font-size: 15px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h1>Works!</h1>
+  <p>Page html serve by C.</p>
+  <p>Click buttom: <strong id="contador">0</strong></p>
+  <button onclick="contar()">click</button>
+
+  <script>
+    let total = 0;
+    function contar() {
+      total += 1;
+      document.getElementById("contador").textContent = total;
+    }
+  </script>
+</body>
+</html>

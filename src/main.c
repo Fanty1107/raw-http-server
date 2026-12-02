@@ -1,25 +1,45 @@
 #include "fynet.h"
 
-char buf[BUF_SIZE];
-//TODO: read a html file and parse into the body of a http_reponse, and make buf dinamic
+char *get_html(const char *path){
+    FILE *file = fopen(path, "r");
+    if(fseek(file, 0L, SEEK_END) != 0){
+        fprintf(stderr, "Error in determinate file size\n");
+        fclose(file);
+        abort();
+    }
+    long size = ftell(file);
+    if (size < 0 || fseek(file, 0, SEEK_SET) != 0) {
+        return NULL;
+    }
+    char *buffer = (char *)malloc((size_t)size);
+    if (buffer == NULL) {
+        return NULL;
+    }
+
+    size_t counter = fread(buffer, 1, (size_t)size, file);
+    if(counter != (size_t)size){
+        fprintf(stderr, "Error in reading a file\n");
+        abort();
+    }
+    return buffer;
+}
+
 int main(){
-    const char *http_response =
+    const char *http_body = get_html("index.html");
+
+char http_response[1512];
+snprintf(
+    http_response,
+    sizeof(http_response),
     "HTTP/1.1 200 OK\r\n"
     "Content-Type: text/html\r\n"
-    "Content-Length: 28\r\n"
-    "Connection: keep-alive\r\n"
+    "Content-Length: %zu\r\n"
+    "Connection: close\r\n"
     "\r\n"
-    "<h1>close</h1>\r\n"
-    "<h3>teste</h3>\n";
-/*
-    const char *http_request =
-    "GET /index.html HTTP/1.1\r\n"
-    "Host: localhost:6767\r\n"
-    "User-Agent: Mozilla/5.0 (Windows NT 5.0; rv:1.1)\r\n"
-    "Accept: text/html\r\n"
-    "Accept-Language: en-US, en; q=0.5\r\n"
-    "Accept-Encoding: gzip, deflate\n";
-*/
+    "%s",
+    strlen(http_body),
+    http_body
+);
     struct addrinfo hints;
     memset(&hints, 0, sizeof(hints));
     hints.ai_family   = AF_INET;     /* IPv4 */
@@ -27,36 +47,23 @@ int main(){
     hints.ai_flags = AI_PASSIVE;
 
     struct addrinfo* server_info;
-    _getaddrinfo("localhost", "6767", &hints, &server_info);
+    _getaddrinfo(HOST, PORT, &hints, &server_info);
     const int sockfd = _socket(server_info);
     _bind(sockfd, server_info);
     _listen(sockfd, 10);
-    const int socket_connec = _accept(sockfd, NULL, NULL);
-    size_t total_received = 0;
-    send(socket_connec, http_response, strlen(http_response) - 1, MSG_EOR);
-    //send(socket_connec, http_request, strlen(http_request), MSG_EOR);
-    for(;;){
-    if (total_received >= sizeof(buf) - 1) {
-        break;
+    printf("Listen on %s:%s\n", HOST, PORT);
+    fflush(stdout);
+
+    while (TRUE) {
+        const int socket_connec = _accept(sockfd, NULL, NULL);
+        ServerInfo svInfo = fill_server_info(socket_connec, server_info);
+
+        server_loop(&svInfo, http_response);
+
+        close(socket_connec);
     }
-    const ssize_t received = recv(
-        socket_connec,
-        buf + total_received,
-        sizeof(buf) - 1 - total_received,
-        0
-    );
-    if (received < 0) {
-        fprintf(stderr, "Receive error: %s\n", strerror(errno));
-        abort();
-    }
-    total_received += (size_t)received;
-    printf("Content: %s", buf);
-    }
-    buf[total_received] = '\0';
-   // printf("Content: %s", buf);
 
     freeaddrinfo(server_info);
     close(sockfd);
-    close(socket_connec);
     return 0;
 }

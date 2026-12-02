@@ -1,5 +1,5 @@
 # Name of the final executable
-TARGET = server
+TARGET = cserver
 
 # Compiler and Flags
 CC      = gcc
