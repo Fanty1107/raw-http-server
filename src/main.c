@@ -24,8 +24,12 @@ char *get_html(const char *path){
     return buffer;
 }
 
-int main(){
-    const char *http_body = get_html("index.html");
+int main(int argc, char **argv){
+    if(argc < 2){
+        printf("Enter one .html file\n");
+        return 1;
+    }
+    const char *http_body = get_html(argv[1]);
 
 char http_response[1512];
 snprintf(

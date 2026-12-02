@@ -15,8 +15,9 @@ static pid_t spawn_server(char **args) {
         exit(1);
     }
     if (pid == 0) {
-        execvp("./cserver", args);
+        execvp("cserver", args);
         perror("execl");
+        fprintf(stderr, "cserver bin not found in PATH\n");
         _exit(1);
     }
     return pid;
