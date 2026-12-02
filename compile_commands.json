@@ -1,0 +1,42 @@
+[
+  {
+    "file": "src/fynet.c",
+    "arguments": [
+      "/usr/bin/gcc",
+      "-Wall",
+      "-Wextra",
+      "-std=c23",
+      "-pedantic",
+      "-g3",
+      "-O0",
+      "-DDEBUG",
+      "-Iinclude",
+      "-c",
+      "src/fynet.c",
+      "-o",
+      "build/fynet.o"
+    ],
+    "directory": "/home/fanty/Programming/Proj/http-server-c",
+    "output": "build/fynet.o"
+  },
+  {
+    "file": "src/main.c",
+    "arguments": [
+      "/usr/bin/gcc",
+      "-Wall",
+      "-Wextra",
+      "-std=c23",
+      "-pedantic",
+      "-g3",
+      "-O0",
+      "-DDEBUG",
+      "-Iinclude",
+      "-c",
+      "src/main.c",
+      "-o",
+      "build/main.o"
+    ],
+    "directory": "/home/fanty/Programming/Proj/http-server-c",
+    "output": "build/main.o"
+  }
+]
